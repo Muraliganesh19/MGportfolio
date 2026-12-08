@@ -87,6 +87,74 @@ header.header {
 	color: #000;
 }
 
+/* =========================
+   DOODLE NOTES (hand-drawn arrow + scribbled label under each button)
+========================= */
+
+.btn-wrap {
+	position: relative;
+	display: inline-block;
+}
+
+.doodle {
+	position: absolute;
+	top: calc(100% + 2px);
+	left: 72%;
+	display: flex;
+	align-items: flex-end;
+	gap: 2px;
+	pointer-events: none;
+	white-space: nowrap;
+}
+
+.doodle-green { color: #1a9e3a; }
+.doodle-red   { color: #d62828; left: 58%; } /* longer label: keep clear of the card edge */
+
+.doodle-arrow {
+	width: 42px;
+	height: 37px;
+	flex: none;
+	overflow: visible;
+}
+
+.doodle-arrow path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.doodle-text {
+	font-family: 'Caveat', 'Comic Sans MS', cursive;
+	font-weight: 600;
+	font-size: 1.45em;
+	line-height: 1;
+	transform: rotate(-6deg) translateY(6px);
+}
+
+/* Narrow cards: stack the note centred under the button, arrow pointing straight up */
+@media (max-width: 700px) {
+	.doodle {
+		left: 50%;
+		transform: translateX(-50%);
+		flex-direction: column;
+		align-items: center;
+		gap: 0;
+	}
+
+	.doodle-arrow {
+		width: 30px;
+		height: 26px;
+		transform: rotate(40deg);
+	}
+
+	.doodle-text {
+		font-size: 1.2em;
+		transform: rotate(-4deg);
+	}
+}
+
 .glass-divider {
 	width: 3px;
 	height: 160px;
@@ -377,6 +445,16 @@ footer.footer {
 	.button {
 		padding: 7px 18px;
 		font-size: 0.85em;
+	}
+
+	/* Smaller doodle notes so they stay inside the short cards */
+	.doodle-arrow {
+		width: 28px;
+		height: 24px;
+	}
+
+	.doodle-text {
+		font-size: 1.05em;
 	}
 
 	/* Divider reduced */
