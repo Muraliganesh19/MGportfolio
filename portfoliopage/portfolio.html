@@ -1,22 +1,361 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Placeholder Page</title>
-    <link rel="stylesheet" href="portfolio.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Murali Ganesh — Portfolio · Still Building</title>
+  <meta name="description" content="Portfolio of Murali Ganesh, AI/ML engineer. Still building — explore interactive 3D previews of Campire, Alerter, Kshithi-One and Terrainfra360.">
+  <meta name="author" content="Murali Ganesh">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Impact,sans-serif' font-size='34' fill='%23fff' text-anchor='middle'%3EMG%3C/text%3E%3C/svg%3E">
+
+  <!-- Same theme key as the CV page so the choice carries across -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('cv-theme');
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="portfolio.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
+
 <body>
-    <div class="container">
-        <h1>Coming Soon</h1>
-        <p>This page is under construction. Check back soon for updates and exciting content!</p>
-        <div>
-            <a href="index.html" class="btn">Home</a>
-            <a href="#" class="btn btn-secondary">Learn More</a>
-        </div>
-        <div class="footer">
-            <p>&copy; 2026. All rights reserved.</p>
-        </div>
+
+<div class="page-curtain" aria-hidden="true"></div>
+<div class="page-transition" aria-hidden="true"></div>
+
+<!-- ============ UNDER CONSTRUCTION ============
+     Tape on top, the site slightly blurred beneath. Neither layer takes the
+     pointer, so the page still scrolls, clicks and drags exactly as before. -->
+<div class="uc-blur" aria-hidden="true"></div>
+<div class="uc-tape" aria-hidden="true">
+  <!-- the words come from CSS (::before), so they can't be selected, copied or found with Ctrl+F -->
+  <div class="tape tape-a">
+    <div class="tape-strip">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
+  </div>
+  <div class="tape tape-b">
+    <div class="tape-strip">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+</div>
+
+<div class="scroll-blur" id="scrollBlur" aria-hidden="true"></div>
+
+<!-- ============ FLOATING NAV ============ -->
+<div class="float-left">
+  <a href="../index.html" class="float-pill float-home" aria-label="Home">
+    <svg class="pill-icon icon-home" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      <polyline points="9 22 9 12 15 12 15 22"></polyline>
+    </svg>
+    <span class="pill-label">HOME</span>
+  </a>
+</div>
+
+<div class="float-theme">
+  <button class="float-pill theme-toggle" id="themeToggle" aria-label="Toggle colour mode" title="Toggle dark / light mode">
+    <svg class="pill-icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg class="pill-icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+    <span class="toggle-icon" aria-hidden="true"></span>
+    <span class="toggle-label"></span>
+  </button>
+</div>
+
+<nav class="float-header" id="floatHeader" aria-label="Section navigation" aria-hidden="true">
+  <span class="float-pill float-name">MURALI GANESH</span>
+  <span class="float-pill float-mg">MG</span>
+  <a href="#projects" class="float-pill float-link" tabindex="-1">PROJECTS</a>
+  <a href="../cvpage/cv-page.html" class="float-pill float-link float-cv" tabindex="-1">CV</a>
+</nav>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span class="live-dot" aria-hidden="true"></span>
+        PORTFOLIO · v0.1 · WORK IN PROGRESS
+      </p>
+
+      <h1 id="heroTitle" class="hero-title">
+        <span class="hero-line">STILL</span>
+        <span class="hero-line">BUILDING<span class="cursor" aria-hidden="true">_</span></span>
+      </h1>
+
+      <p class="hero-lede">
+        Case studies, blogs and lab notes are on the way. Until then, every
+        3D model on this page is live and runs in your browser. Each one is a small
+        working version of something I've built. Drag them, tap them, break them.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="float-pill action-pill action-primary">EXPLORE PROJECTS ↓</a>
+        <a href="../cvpage/cv-page.html" class="float-pill action-pill">VIEW CV</a>
+      </div>
+
+      <dl class="hero-stats" aria-label="Build status">
+        <div><dt>PROJECTS</dt><dd>04</dd></div>
+        <div><dt>3D SCENES</dt><dd>05</dd></div>
+        <div><dt>BLOG POSTS</dt><dd>SOON</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-stage stage" data-scene="hero" tabindex="0" role="img"
+         aria-label="Interactive 3D scene: blocks assembling into the MG monogram on a construction scaffold. Drag to rotate, press Enter or tap to place blocks faster.">
+      <div class="scene-status" aria-live="polite"></div>
+      <div class="scene-tip" hidden></div>
+      <p class="scene-hint"></p>
+      <span class="scene-loading">LOADING SCENE…</span>
+      <span class="scene-fallback">3D PREVIEW NEEDS WEBGL</span>
+      <span class="stage-corner tl" aria-hidden="true"></span>
+      <span class="stage-corner br" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>CAMPIRE</span><i>◆</i><span>ALERTER</span><i>◆</i><span>KSHITHI-ONE</span><i>◆</i><span>TERRAINFRA360</span><i>◆</i><span>BLOG · SOON</span><i>◆</i><span>CASE STUDIES · SOON</span><i>◆</i><span>LAB · SOON</span><i>◆</i>
+      <span>CAMPIRE</span><i>◆</i><span>ALERTER</span><i>◆</i><span>KSHITHI-ONE</span><i>◆</i><span>TERRAINFRA360</span><i>◆</i><span>BLOG · SOON</span><i>◆</i><span>CASE STUDIES · SOON</span><i>◆</i><span>LAB · SOON</span><i>◆</i>
+    </div>
+  </div>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="projects" id="projects" aria-labelledby="projectsLabel">
+    <header class="section-header">
+      <h2 class="cell-label" id="projectsLabel">PROJECTS · INTERACTIVE PREVIEWS</h2>
+      <span class="section-note">FULL CASE STUDIES — UNDER CONSTRUCTION</span>
+    </header>
+
+    <!-- 01 · CAMPIRE -->
+    <article class="project" id="campire" aria-labelledby="campireTitle">
+      <div class="project-stage stage" data-scene="campire" tabindex="0" role="img"
+           aria-label="Interactive 3D scene: a cricket pitch watched by four cameras. A bowler's pose skeleton delivers the ball, its path is tracked and the system calls the delivery legal, wide or no-ball. Drag to rotate, press Enter or tap to bowl.">
+        <div class="scene-status" aria-live="polite"></div>
+        <div class="scene-tip" hidden></div>
+        <p class="scene-hint"></p>
+        <span class="scene-loading">LOADING SCENE…</span>
+        <span class="scene-fallback">3D PREVIEW NEEDS WEBGL</span>
+        <span class="stage-corner tl" aria-hidden="true"></span>
+        <span class="stage-corner br" aria-hidden="true"></span>
+      </div>
+      <div class="project-info">
+        <span class="project-index">01 / PROJECT</span>
+        <h3 class="project-title" id="campireTitle">CAMPIRE</h3>
+        <p class="project-sub">AI Cricket Umpiring System</p>
+        <div class="job-info">
+          <span class="job-company">Team Lead &amp; Lead Developer</span>
+          <span class="job-sep" aria-hidden="true">·</span>
+          <time datetime="2026-04">Apr 2026</time><span aria-hidden="true">&nbsp;—&nbsp;</span><span class="job-current">Present</span>
+        </div>
+        <p class="project-desc">
+          Synchronised cameras watch every delivery. The system tracks the ball,
+          reads the bowler's pose and calls wides, no-balls, bowler fouls and edges
+          from video. Runs on Linux, Windows and Android.
+        </p>
+        <ul class="project-facts">
+          <li><b>28,000+</b> annotated high-frame-rate images</li>
+          <li><b>Multi-cam</b> synchronised delivery analysis</li>
+        </ul>
+        <ul class="tags" aria-label="Tech stack">
+          <li>Python</li><li>YOLO</li><li>RT-DETR</li><li>MediaPipe</li><li>TrackNet</li><li>CVAT</li><li>Flutter</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://github.com/Muraliganesh19/app4CAMPIRE" class="float-pill" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+          <span class="soon-chip">CASE STUDY · SOON</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 · ALERTER -->
+    <article class="project project--flip" id="alerter" aria-labelledby="alerterTitle">
+      <div class="project-stage stage" data-scene="alerter" tabindex="0" role="img"
+           aria-label="Interactive 3D scene: a phone receives chat messages, an on-device language model extracts the date and turns each one into a reminder card, with no network. Drag to tilt, press Enter or tap to send the next message.">
+        <div class="scene-status" aria-live="polite"></div>
+        <div class="scene-tip" hidden></div>
+        <p class="scene-hint"></p>
+        <span class="scene-loading">LOADING SCENE…</span>
+        <span class="scene-fallback">3D PREVIEW NEEDS WEBGL</span>
+        <span class="stage-corner tl" aria-hidden="true"></span>
+        <span class="stage-corner br" aria-hidden="true"></span>
+      </div>
+      <div class="project-info">
+        <span class="project-index">02 / PROJECT</span>
+        <h3 class="project-title" id="alerterTitle">ALERTER</h3>
+        <p class="project-sub">On-device Reminder App</p>
+        <div class="job-info">
+          <span class="job-company">Solo Developer</span>
+          <span class="job-sep" aria-hidden="true">·</span>
+          <time datetime="2025-07">Jul 2025</time><span aria-hidden="true">&nbsp;—&nbsp;</span><time datetime="2026-02">Feb 2026</time>
+        </div>
+        <p class="project-desc">
+          An Android app that reads WhatsApp notifications, works out what
+          "next Friday" or "tomorrow evening" means, and creates the reminder for you.
+          A fine-tuned LLM runs entirely on the phone, so messages stay private and
+          it works offline.
+        </p>
+        <ul class="project-facts">
+          <li><b>100%</b> on-device inference, no server</li>
+          <li><b>Context-aware</b> date resolution</li>
+        </ul>
+        <ul class="tags" aria-label="Tech stack">
+          <li>Android</li><li>On-device LLM</li><li>Fine-tuning</li><li>NLP</li>
+        </ul>
+        <div class="project-links">
+          <span class="soon-chip">CASE STUDY · SOON</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 · KSHITHI-ONE -->
+    <article class="project" id="kshithi" aria-labelledby="kshithiTitle">
+      <div class="project-stage stage" data-scene="kshithi" tabindex="0" role="img"
+           aria-label="Interactive 3D scene: satellite-scanned terrain split into land parcels classified by a CNN, with encroachment changes highlighted. Hover parcels for their class, drag to rotate, press Enter or tap to compare two time periods.">
+        <div class="scene-status" aria-live="polite"></div>
+        <div class="scene-tip" hidden></div>
+        <p class="scene-hint"></p>
+        <span class="scene-loading">LOADING SCENE…</span>
+        <span class="scene-fallback">3D PREVIEW NEEDS WEBGL</span>
+        <span class="stage-corner tl" aria-hidden="true"></span>
+        <span class="stage-corner br" aria-hidden="true"></span>
+      </div>
+      <div class="project-info">
+        <span class="project-index">03 / PROJECT</span>
+        <h3 class="project-title" id="kshithiTitle">KSHITHI-ONE</h3>
+        <p class="project-sub">AI-powered GIS Platform</p>
+        <div class="job-info">
+          <span class="job-company">Lead Developer</span>
+          <span class="job-sep" aria-hidden="true">·</span>
+          <time datetime="2025-06">Jun 2025</time><span aria-hidden="true">&nbsp;—&nbsp;</span><time datetime="2025-07">Jul 2025</time>
+        </div>
+        <p class="project-desc">
+          Reads Google Earth Engine satellite imagery to classify land parcels and
+          match farmers with the government schemes they qualify for. It also tracks
+          land-use change over time and raises encroachment alerts early.
+        </p>
+        <ul class="project-facts">
+          <li><b>77%</b> CNN land-use classification accuracy</li>
+          <li><b>Change detection</b> with proactive alerts</li>
+        </ul>
+        <ul class="tags" aria-label="Tech stack">
+          <li>Python</li><li>CNN</li><li>Google Earth Engine</li><li>GIS</li><li>RAG</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://github.com/PrajnaKC/KshithiOne" class="float-pill" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+          <span class="soon-chip">CASE STUDY · SOON</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 · TERRAINFRA360 -->
+    <article class="project project--flip" id="terrainfra" aria-labelledby="terrainfraTitle">
+      <div class="project-stage stage" data-scene="terrainfra" tabindex="0" role="img"
+           aria-label="Interactive 3D scene: a construction-materials warehouse where picker robots take the shortest route to the bins, lock contested stock so concurrent orders don't collide, and load a truck for 90-minute delivery. Drag to rotate, press Enter or tap to place an order.">
+        <div class="scene-status" aria-live="polite"></div>
+        <div class="scene-tip" hidden></div>
+        <p class="scene-hint"></p>
+        <span class="scene-loading">LOADING SCENE…</span>
+        <span class="scene-fallback">3D PREVIEW NEEDS WEBGL</span>
+        <span class="stage-corner tl" aria-hidden="true"></span>
+        <span class="stage-corner br" aria-hidden="true"></span>
+      </div>
+      <div class="project-info">
+        <span class="project-index">04 / WORK · INTERNSHIP</span>
+        <h3 class="project-title" id="terrainfraTitle">TERRAINFRA360</h3>
+        <p class="project-sub">90-Minute Construction Delivery &amp; AI Assistant</p>
+        <div class="job-info">
+          <span class="job-company">AI &amp; Product Development Intern</span>
+          <span class="job-sep" aria-hidden="true">·</span>
+          <time datetime="2026-10">Oct 2026</time><span aria-hidden="true">&nbsp;—&nbsp;</span><span class="job-current">Present</span>
+        </div>
+        <p class="project-desc">
+          Leading a team of five on a quick-delivery app for construction materials
+          with a 90-minute target. I designed the warehouse schema and floor flow for
+          fast picking and fixed race conditions between concurrent orders. I also
+          built an AI chatbot that finds the right products, houses and services.
+        </p>
+        <ul class="project-facts">
+          <li><b>90 min</b> order-to-site delivery target</li>
+          <li><b>Team of 5</b> · race-free concurrent orders</li>
+        </ul>
+        <ul class="tags" aria-label="Tech stack">
+          <li>Flutter</li><li>Python</li><li>DB Schema Design</li><li>Concurrency</li><li>AI Chatbot</li>
+        </ul>
+        <div class="project-links">
+          <span class="soon-chip">CASE STUDY · SOON</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ COMING SOON ============ -->
+  <section class="coming" aria-labelledby="comingLabel">
+    <header class="section-header">
+      <h2 class="cell-label" id="comingLabel">ALSO UNDER CONSTRUCTION</h2>
+      <span class="section-note">CHECK BACK SOON</span>
+    </header>
+    <div class="coming-grid">
+      <div class="coming-cell">
+        <span class="coming-num">A</span>
+        <h3>BLOG</h3>
+        <p>Notes on computer vision, ML systems and what breaks when you ship them.</p>
+        <span class="soon-chip">SOON</span>
+      </div>
+      <div class="coming-cell">
+        <span class="coming-num">B</span>
+        <h3>CASE STUDIES</h3>
+        <p>Deep dives into each project: datasets, failed experiments, trade-offs and results.</p>
+        <span class="soon-chip">SOON</span>
+      </div>
+      <div class="coming-cell">
+        <span class="coming-num">C</span>
+        <h3>LAB</h3>
+        <p>Small experiments, demos and half-built ideas worth sharing.</p>
+        <span class="soon-chip">SOON</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pf-footer">
+  <span>MURALI GANESH · PORTFOLIO · 2026 · STILL BUILDING</span>
+  <a href="mailto:mgmuraliganeshmyk@gmail.com" class="footer-back">CONTACT →</a>
+</footer>
+
+<script type="module" src="portfolio.js"></script>
 </body>
 </html>

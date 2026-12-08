@@ -117,6 +117,52 @@ header.header {
 	font-style: italic;
 }
 
+/* Highlighted words ("Artistic", "both"): elegant serif + silver glimmer sweep */
+.glimmer {
+	font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+	font-style: italic;
+	font-weight: 900;
+	font-size: 1.25em;
+	letter-spacing: 0.02em;
+	padding: 0 0.08em;
+	background: linear-gradient(
+		110deg,
+		#000 0%,
+		#000 40%,
+		#9a9a9a 47%,
+		#fff 50%,
+		#9a9a9a 53%,
+		#000 60%,
+		#000 100%
+	);
+	background-size: 250% 100%;
+	background-position: 100% 0;
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	color: #000;
+	animation: glimmer-sweep 3.2s ease-in-out infinite;
+}
+
+/* "both" shines just after "Artistic" */
+.tagline-sub .glimmer {
+	animation-delay: 0.6s;
+}
+
+@keyframes glimmer-sweep {
+	0%   { background-position: 100% 0; }
+	60%  { background-position: 0% 0; }
+	100% { background-position: 0% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.glimmer {
+		animation: none;
+		background: none;
+		-webkit-text-fill-color: #000;
+	}
+}
+
 footer.footer {
 	background: #000;
 	color: #fff;
@@ -174,6 +220,40 @@ footer.footer {
 
 
 /* =========================
+   ENTRY CURTAIN — same opening as the CV and portfolio pages
+========================= */
+
+.page-curtain {
+	position: fixed;
+	inset: 0;
+	background: #000;
+	z-index: 9999;
+	pointer-events: none;
+	transform-origin: center;
+	box-shadow: 0 0 30px rgba(46, 183, 241, 0.95);
+	animation: curtain-out 0.8s cubic-bezier(0.77, 0, 0.175, 1) 0.05s forwards;
+}
+
+@keyframes curtain-out {
+	from { transform: scaleX(1); }
+	to   { transform: scaleX(0); box-shadow: 0 0 0 rgba(46, 183, 241, 0); }
+}
+
+@keyframes curtain-out-v {
+	from { transform: scaleY(1); }
+	to   { transform: scaleY(0); box-shadow: 0 0 0 rgba(46, 183, 241, 0); }
+}
+
+@media (max-width: 700px), (orientation: portrait) {
+	.page-curtain { animation-name: curtain-out-v; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.page-curtain { display: none; }
+}
+
+
+/* =========================
    PAGE TRANSITION CURTAIN
 ========================= */
 
@@ -199,17 +279,20 @@ footer.footer {
 }
 
 /* Violet glow directions */
+/* Soft glow on both edges: highlighter yellow (#FFF200) to the CV, cyan to the portfolio */
 .page-transition.to-left.active {
 	box-shadow:
 		/* -18px 0 40px rgba(170, 0, 255, 0.95); */
-		-18px 0 30px rgba(46, 183, 241, 0.95);
+		-8px 0 14px rgba(255, 242, 0, 0.55),
+		8px 0 14px rgba(255, 242, 0, 0.55);
 
 }
 
 .page-transition.to-right.active {
 	box-shadow:
 		/* 18px 0 40px rgba(170, 0, 255, 0.95); */
-		18px 0 30px rgba(46, 183, 241, 0.95);
+		-8px 0 14px rgba(46, 183, 241, 0.55),
+		8px 0 14px rgba(46, 183, 241, 0.55);
 
 }
 
@@ -232,14 +315,16 @@ footer.footer {
 	.page-transition.to-left.active {
 		box-shadow:
 			/* 0 -18px 40px rgba(170, 0, 255, 0.95); */
-			0 -18px 40px rgba(46, 183, 241, 0.95);
+			0 -8px 16px rgba(255, 242, 0, 0.55),
+			0 8px 16px rgba(255, 242, 0, 0.55);
 
 	}
 
 	.page-transition.to-right.active {
 		box-shadow:
 			/* 0 18px 40px rgba(170, 0, 255, 0.95); */
-			0 18px 40px rgba(46, 183, 241, 0.95);
+			0 -8px 16px rgba(46, 183, 241, 0.55),
+			0 8px 16px rgba(46, 183, 241, 0.55);
 	}
 }
 
